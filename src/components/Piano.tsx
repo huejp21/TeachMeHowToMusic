@@ -111,6 +111,7 @@ export const Piano: React.FC = () => {
   const [selectedTone, setSelectedTone] = useState<ToneType>('Moonlight');
   const [activeNotes, setActiveNotes] = useState<Set<string>>(new Set());
   const [rootNote, setRootNote] = useState<string | null>(null);
+  const [volume, setVolume] = useState(0.8);
 
   // Synth Parameters State
   const [synthParams, setSynthParams] = useState<any>(TONE_PRESETS.Moonlight.options);
@@ -137,6 +138,7 @@ export const Piano: React.FC = () => {
     
     const Constructor = SYNTH_CONSTRUCTORS[synthKind];
     synth.current = new Tone.PolySynth(Constructor, options).toDestination();
+    synth.current.volume.value = Tone.gainToDb(volume);
 
     return () => {
       synth.current?.dispose();
@@ -149,6 +151,13 @@ export const Piano: React.FC = () => {
       setSynthParams(TONE_PRESETS[selectedTone as Exclude<ToneType, 'Custom'>].options);
     }
   }, [selectedTone]);
+  
+  // Sync volume
+  useEffect(() => {
+    if (synth.current) {
+      synth.current.volume.value = Tone.gainToDb(volume);
+    }
+  }, [volume]);
 
   const updateParam = (path: string, value: number) => {
     setSynthParams((prev: any) => {
@@ -354,6 +363,22 @@ export const Piano: React.FC = () => {
           >
             +
           </button>
+
+          <div className="volume-control">
+            <div className="volume-info">
+              <span className="label">Volume</span>
+              <span className="value">{Math.round(volume * 100)}%</span>
+            </div>
+            <input 
+              type="range" 
+              min="0" 
+              max="1" 
+              step="0.01" 
+              value={volume} 
+              onChange={(e) => setVolume(parseFloat(e.target.value))}
+              className="volume-slider"
+            />
+          </div>
         </div>
       </div>
 

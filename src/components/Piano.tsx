@@ -3,6 +3,14 @@ import * as Tone from 'tone';
 
 const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
+const ENHARMONIC_NAMES: Record<string, string> = {
+  'C#': 'Db',
+  'D#': 'Eb',
+  'F#': 'Gb',
+  'G#': 'Ab',
+  'A#': 'Bb',
+};
+
 type ChordMode = 'Single' | 'Major' | 'Minor' | 'Aug' | 'Dim' | 'Sus2' | '7sus4' | 'Maj7' | 'Min7' | 'Dom7' | 'Dim7';
 type ToneType = 'Moonlight' | 'Electric' | 'Vibrant' | 'Neon' | 'Custom';
 type SynthKind = 'Synth' | 'FMSynth' | 'AMSynth';
@@ -99,7 +107,15 @@ const Key: React.FC<KeyProps> = ({ note, octave, isActive, isRoot, onPlay, onSto
         onStop(note, octave);
       }}
     >
-      <span className="key-label">{note}</span>
+      <span className="key-label">
+        {note}
+        {isBlack && ENHARMONIC_NAMES[note] && (
+          <>
+            <span className="enharmonic-sep">/</span>
+            <span className="enharmonic-name">{ENHARMONIC_NAMES[note]}</span>
+          </>
+        )}
+      </span>
     </div>
   );
 };

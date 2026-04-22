@@ -406,7 +406,20 @@ body {
 
 .black .key-label {
   color: rgba(255, 255, 255, 0.4);
-  padding-bottom: 30px;
+  padding-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.enharmonic-sep {
+  display: none;
+}
+
+.enharmonic-name {
+  font-size: 0.7rem;
 }
 
 .piano-key.active .key-label {
